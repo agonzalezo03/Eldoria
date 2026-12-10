@@ -1,64 +1,310 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10171b">
-<title>Eldoria — Crónicas de Robledal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Eldoria HD-2D</title>
 <style>
-:root{--ink:#f5e5c4;--gold:#d8b86c;--panel:#172326ed;--line:#997f4d}*{box-sizing:border-box}body{margin:0;background:#10171b;color:var(--ink);font-family:Georgia,serif}button{font:inherit;color:var(--ink);background:#263b39;border:1px solid var(--line);border-radius:7px;padding:9px 12px;cursor:pointer}button:hover:not(:disabled){background:#385348}button:disabled{opacity:.42;cursor:not-allowed}main{min-height:100vh;min-height:100dvh;max-width:1100px;margin:auto;display:flex;flex-direction:column;background:linear-gradient(#1b2929,#10171b)}header,nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px}header{border-bottom:1px solid #816c43}h1{font-size:20px;letter-spacing:3px;margin:0;color:#e4c87f}#stats{font-size:13px;text-align:right}nav button{flex:1}#world{flex:1;min-height:330px;position:relative;overflow:hidden;background:#24372c}canvas{width:100%;height:100%;min-height:390px;display:block;image-rendering:pixelated;touch-action:none}#location{position:absolute;top:10px;left:10px;padding:6px 9px;border-radius:6px;background:#111b20c9;font-size:13px;border:1px solid #ab9364}.controlpad{position:absolute;bottom:15px;left:15px;width:124px;height:124px;border-radius:50%;border:2px solid #c5ac72;background:#101b2499;touch-action:none;display:grid;place-items:center}.controlpad:after{content:'';position:absolute;inset:23px;border:1px solid #c5ac7266;border-radius:50%}#stick{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0d0a5,#85734c);border:1px solid #e1cc91;z-index:1;pointer-events:none;box-shadow:0 2px 8px #0009}#interact{position:absolute;right:17px;bottom:25px;border-radius:50%;width:82px;height:82px;background:#6c4a31;border-color:#d4ad67}#full{white-space:nowrap}#panel,#battle{padding:12px;flex:1;overflow:auto}#panel h2{color:#e4c87f}#cards,#hand{display:flex;gap:12px;overflow:auto;padding:8px 3px 14px;align-items:stretch}.card{position:relative;flex:0 0 176px;background:linear-gradient(145deg,#4a3940,#211e29 62%,#252f34);border:2px solid #b09252;border-radius:8px;padding:8px;text-align:center;box-shadow:0 5px 13px #0007}.card .name{display:block;min-height:34px;padding:3px 18px;font-weight:bold;font-size:14px}.card .cost,.card .hpbadge{position:absolute;top:5px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font:bold 13px Georgia;background:#75603c;border:1px solid #f1d68c;color:#fff4d5}.card .cost{left:5px}.card .hpbadge{right:5px;background:#713d3d}.card svg{width:100%;height:125px;display:block;background:radial-gradient(ellipse,#65736a,#20252d 70%);border:1px solid #c2a660}.card .statsline{font-size:12px;color:#dacb9b;margin:5px}.card .skills{font-size:11px;line-height:1.55;text-align:left;min-height:35px;color:#e7d8b6}.card button{width:100%;margin-top:5px;padding:7px}.battle-layout{display:grid;grid-template-columns:1fr;gap:8px}#arena{min-height:190px;height:30vh;max-height:300px;display:flex;justify-content:space-around;align-items:center;position:relative;overflow:hidden;border:1px solid #816c43;border-radius:8px;background:radial-gradient(ellipse at 50% 110%,#88744d,#315148 48%,#172329 85%)}#arena:after{content:'';position:absolute;bottom:10%;left:10%;right:10%;height:20%;background:#17251c88;border-radius:50%;filter:blur(8px)}.beast{width:35%;max-width:190px;z-index:1;filter:drop-shadow(0 10px 6px #0008);transition:transform .2s}.beast svg{width:100%;max-height:190px}.foe-beast{transform:scaleX(-1)}.lunge{animation:lunge .55s ease}.fire{animation:fire .65s ease}.shadow{animation:shadow .75s ease}.heal{animation:heal .65s ease}@keyframes lunge{45%{transform:translateX(65px) rotate(12deg) scale(1.08)}}@keyframes fire{45%{filter:drop-shadow(50px 0 18px #ff8c35) brightness(2);transform:translateX(26px)}}@keyframes shadow{50%{filter:drop-shadow(0 0 24px #bd64ff) brightness(1.8);transform:scale(1.15)}}@keyframes heal{50%{filter:drop-shadow(0 0 24px #84ffbd) brightness(1.8)}}#combatstats{padding:8px;margin:0;background:#121c20;border-radius:6px;font-size:14px}.section-title{color:#e4c87f;font-size:15px;margin:8px 2px 0}.skillcard{min-width:145px;width:145px;text-align:left}.skillcard button{text-align:left}.skillcard .skilltitle{font-weight:bold;color:#f3d996}.skillcard p{font-size:12px;min-height:32px}.actions{display:flex;gap:8px;flex-wrap:wrap;padding:6px}#msg{padding:10px 13px;min-height:42px;font-size:14px;background:#111b20;border-top:1px solid #695b3f}.hidden{display:none!important}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.progress{font-size:13px;line-height:1.7;background:#1a2929;padding:10px;border:1px solid #71603f;border-radius:7px;margin:8px 0}.pixel-label{font-size:12px;color:#e9d8a5}
-@media(max-width:560px){header,nav{padding:7px}h1{font-size:17px;letter-spacing:2px}#stats{font-size:11px}.controlpad{width:112px;height:112px;left:10px;bottom:12px}#interact{width:72px;height:72px;right:12px;bottom:20px}canvas{min-height:360px}.card{flex-basis:160px}}
-</style></head>
-<body><main>
-<header><h1>ELDORIA</h1><span id="stats"></span><button id="full">Pantalla completa</button></header>
-<nav><button onclick="show('world')">Explorar</button><button onclick="show('collection')">Colección</button><button onclick="show('deck')">Mi baraja</button><button onclick="show('character')">Personaje</button></nav>
-<section id="world"><canvas id="map" width="800" height="470" aria-label="Mapa fantástico de Eldoria"></canvas><span id="location">Robledal</span><div class="controlpad" id="joystick" aria-label="Joystick táctil"><div id="stick"></div></div><button id="interact">Interactuar</button></section>
-<section id="panel" class="hidden"><h2 id="heading"></h2><div id="panelcontent"></div></section>
-<section id="battle" class="hidden"><div class="battle-layout"><div id="arena"><div id="ally" class="beast"></div><div id="foe" class="beast foe-beast"></div></div><p id="combatstats"></p><div id="battleinfo"></div><div id="actions"></div><div id="hand"></div><button onclick="endTurn()">Terminar turno</button></div></section>
-<div id="msg">Explora Robledal. Acércate a personajes, ruinas y tesoros y pulsa Interactuar.</div></main>
+*{box-sizing:border-box}
+body{margin:0;background:#17291d;overflow:hidden;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh;image-rendering:pixelated}
+#title{position:fixed;top:18px;left:20px;color:#ffe9b6;font:24px Georgia;text-shadow:2px 2px 4px black}
+#joy{position:fixed;bottom:30px;left:25px;width:110px;height:110px;border:2px solid #fff7;border-radius:50%;background:#0005;display:grid;place-items:center}
+#stick{width:42px;height:42px;background:#fff8;border-radius:50%;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="title">ELDORIA<br><small style="font-size:13px">Bosque antiguo</small></div>
+<div id="joy"><div id="stick"></div></div>
 <script>
-const $=id=>document.getElementById(id);
-const creatures=[
- {name:'Lobo de ceniza',hp:1100,cost:1,color:'#b8a18a',kind:'wolf',skills:[['Zarpazo',450,'lunge','Un golpe rápido.'],['Mordisco',650,'lunge','Un mordisco feroz.']]},
- {name:'Draco de brasas',hp:1600,cost:2,color:'#d46b40',kind:'dragon',skills:[['Garra',500,'lunge','Ataca con sus garras.'],['Aliento ígneo',850,'fire','Lanza una llamarada.']]},
- {name:'Señor de las Sombras',hp:2800,cost:3,color:'#9b62e5',kind:'shade',skills:[['Garra umbría',1700,'shadow','Un zarpazo de energía oscura.'],['Vórtice de sombras',2200,'shadow','Desata un vórtice sombrío.']]},
- {name:'Cierva luminosa',hp:1350,cost:2,color:'#dfd49a',kind:'deer',skills:[['Astas de luz',600,'lunge','Una embestida luminosa.'],['Bálsamo del bosque',0,'heal','Recupera 500 PV.']]}
-];
-const foes=[{name:'Lobo salvaje',i:0,hp:700,damage:180},{name:'Bandido del camino',i:1,hp:1150,damage:260},{name:'Guardián de las ruinas',i:2,hp:2400,damage:420},{name:'Draco errante',i:1,hp:1750,damage:330}];
-let state={x:5,y:5,gold:30,owned:[0,1],deck:[0,1],wins:0,level:1,xp:0,hp:1000,maxHp:1000,weapon:0,armor:0,potions:2,steps:0,opened:[]};try{state={...state,...JSON.parse(localStorage.getItem('eldoria')||'{}')}}catch{}
-let mode='world',fight=null,moveVector={x:0,y:0},lastMove=0;
-const npcs=[{x:8,y:6,name:'Duelista del valle',type:'duel',i:0},{x:15,y:12,name:'Guardián de las ruinas',type:'duel',i:2},{x:23,y:19,name:'Maestro de las sombras',type:'duel',i:2},{x:4,y:4,name:'Herrera de Robledal',type:'smith'},{x:6,y:4,name:'Mercader ambulante',type:'merchant'}];
-const buildings=[{x:2,y:2,name:'Robledal',type:'town'},{x:13,y:10,name:'Ruinas antiguas',type:'dungeon'},{x:21,y:17,name:'Santuario sombrío',type:'dungeon'}];
-const chests=[{x:11,y:8,loot:'gold',amount:35},{x:18,y:15,loot:'card',amount:3},{x:26,y:23,loot:'potion',amount:2}];
-function save(){try{localStorage.setItem('eldoria',JSON.stringify(state))}catch{}$('stats').textContent=`Nv. ${state.level} · PV ${state.hp}/${state.maxHp} · Oro ${state.gold} · ${state.wins} victorias`}
-function msg(t){$('msg').textContent=t}
-function art(i){const c=creatures[i];let body='';if(c.kind==='dragon')body='<path d="M22 100 8 38 55 54 78 20 99 53 150 26 132 81 153 112 112 124 72 112 44 131Z"/><path d="m63 55 14-30 19 34m14 4 25-23-8 39" fill="#ed9964"/>';else if(c.kind==='deer')body='<path d="M32 111 42 65 54 49 81 56 105 48 124 65 136 111 108 126 78 113 53 128Z"/><path d="M56 52 42 18 49 42 37 28m55 23 22-34-10 29 20-16" fill="none" stroke="#e8d8a4" stroke-width="6"/>';else if(c.kind==='shade')body='<path d="M19 118 36 62 20 20 64 43 94 38 140 12 128 67 151 111 105 130 56 125Z"/><path d="m38 72 31 11-17 10Zm86 0L91 83l17 10Z" fill="#d7baff"/>';else body='<path d="M15 110 36 62 22 18 65 43 94 38 138 12 128 67 150 111 105 130 56 125Z"/><path d="m35 72 34 11-17 10Zm90 0L91 83l17 10Z" fill="#ffe4a0"/>';return `<svg viewBox="0 0 160 140" role="img" aria-label="${c.name}"><ellipse cx="82" cy="125" rx="48" ry="8" fill="#10151b88"/><path d="${body}" fill="${c.color}" stroke="#211e26" stroke-width="5"/><path d="M61 108 80 98 105 108 81 119Z" fill="#24232b"/></svg>`}
-function card(i,button,label){const c=creatures[i];return `<article class="card"><span class="cost">${c.cost}</span><span class="hpbadge">${c.hp}</span><b class="name">${c.name}</b>${art(i)}<div class="statsline">Criatura · ${c.skills.length} habilidades</div><div class="skills">${c.skills.map(a=>`• ${a[0]}${a[1]?` — ${a[1]} daño`:''}`).join('<br>')}</div><button onclick="${button}">${label}</button></article>`}
-function show(m){if(fight&&m!=='battle'){msg('Termina primero el duelo.');return}mode=m;$('world').classList.toggle('hidden',m!=='world');$('battle').classList.toggle('hidden',m!=='battle');$('panel').classList.toggle('hidden',m==='world'||m==='battle');if(['collection','deck','character'].includes(m)){const title={collection:'Colección de criaturas',deck:'Mi baraja',character:'Personaje y progreso'};$('heading').textContent=title[m];const c=$('panelcontent');if(m==='character'){c.innerHTML=`<div class="progress"><b>Nivel ${state.level}</b> · Experiencia ${state.xp}/${state.level*100}<br>PV: ${state.hp}/${state.maxHp}<br>Arma: ${['Espada de aprendiz','Hoja de roble','Filo ancestral'][state.weapon]||'Hoja de roble'} · Armadura: ${['Túnica de viaje','Malla del guardabosque','Coraza rúnica'][state.armor]||'Malla del guardabosque'}<br>Pociones: ${state.potions} · Oro: ${state.gold}</div><div class="modal-actions"><button onclick="usePotion()">Usar poción</button><button onclick="buyPotion()">Comprar poción (15 oro)</button></div><p>Gana duelos para subir de nivel y encontrar equipo.</p>`}else{const list=m==='deck'?state.deck:state.owned;c.innerHTML='<div id="cards">'+list.map(i=>card(i,`toggleCard(${i})`,state.deck.includes(i)?'Quitar de baraja':'Añadir a baraja')).join('')+'</div>'+(m==='deck'?'<p>La baraja se conserva entre sesiones. En combate, elige una criatura para invocarla.</p>':'<p>Las criaturas nuevas se consiguen explorando, abriendo cofres y ganando duelos.</p>')}}draw()}
-function toggleCard(i){if(state.deck.includes(i)){if(state.deck.length<=1){msg('Necesitas al menos una criatura en tu baraja.');return}state.deck=state.deck.filter(v=>v!==i)}else if(state.owned.includes(i))state.deck.push(i);save();show(mode)}
-const canvas=$('map'),ctx=canvas.getContext('2d');
-function iso(x,y){return [400+(x-y-state.x+state.y)*24,235+(x+y-state.x-state.y)*12]}
-function draw(){ctx.fillStyle='#192a25';ctx.fillRect(0,0,800,470);for(let y=0;y<27;y++)for(let x=0;x<30;x++){const [px,py]=iso(x,y);if(px< -50||px>850||py< -40||py>520)continue;const path=(x===5||y===6||y===12||x===15||x===4&&y<8);const rng=(x*17+y*31)%13;ctx.fillStyle=path?'#b4a07b':['#62834d','#597849','#6b8a51','#4d7047'][rng%4];ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+24,py+12);ctx.lineTo(px,py+24);ctx.lineTo(px-24,py+12);ctx.closePath();ctx.fill();ctx.strokeStyle='#d5cc9a22';ctx.stroke();if(!path&&rng>7&&Math.hypot(x-state.x,y-state.y)>1.5){ctx.fillStyle='#75543a';ctx.fillRect(px-3,py-4,6,13);for(let k=0;k<3;k++){ctx.fillStyle=['#294b36','#386144','#537747'][k];ctx.beginPath();ctx.ellipse(px,py-13-k*7,16-k*3,14-k*3,0,0,7);ctx.fill()}}if((x+y)%7===0){ctx.fillStyle='#e7d89a55';ctx.fillRect(px+5,py+5,2,2)}}
-// buildings and landmarks
-for(const b of buildings){const [x,y]=iso(b.x,b.y);if(b.type==='town'){ctx.fillStyle='#73513c';ctx.fillRect(x-25,y-17,48,31);ctx.fillStyle='#bd744e';ctx.beginPath();ctx.moveTo(x-31,y-17);ctx.lineTo(x,y-42);ctx.lineTo(x+31,y-17);ctx.fill();ctx.fillStyle='#f1d883';ctx.fillRect(x-4,y-4,10,18)}else{ctx.fillStyle='#635d55';ctx.fillRect(x-25,y-15,50,24);ctx.fillStyle='#918777';ctx.beginPath();ctx.moveTo(x-32,y-15);ctx.lineTo(x-20,y-37);ctx.lineTo(x-6,y-15);ctx.lineTo(x+7,y-42);ctx.lineTo(x+31,y-15);ctx.fill();ctx.fillStyle='#ae8358';ctx.fillRect(x-5,y-8,11,17)}ctx.fillStyle='#f5e5c4';ctx.font='12px Georgia';ctx.textAlign='center';ctx.fillText(b.name,x,y-46)}
-for(const chest of chests){if(state.opened.includes(`${chest.x},${chest.y}`))continue;const [x,y]=iso(chest.x,chest.y);ctx.fillStyle='#8c542d';ctx.fillRect(x-10,y-12,20,14);ctx.fillStyle='#e2bc60';ctx.fillRect(x-10,y-13,20,5);ctx.fillRect(x-2,y-9,4,8)}
-for(const n of npcs){const [x,y]=iso(n.x,n.y);ctx.fillStyle=n.type==='duel'?'#9b6445':n.type==='smith'?'#888b9c':'#587f83';ctx.fillRect(x-7,y-23,14,18);ctx.fillStyle='#e2b58a';ctx.fillRect(x-6,y-34,12,12);ctx.fillStyle='#3d3027';ctx.fillRect(x-8,y-37,16,5);ctx.fillStyle='#fff0c8';ctx.font='11px Georgia';ctx.textAlign='center';ctx.fillText(n.name,x,y-42)}
-const [px,py]=iso(state.x,state.y);ctx.fillStyle='#17221c88';ctx.beginPath();ctx.ellipse(px,py,12,5,0,0,7);ctx.fill();ctx.fillStyle='#456c9b';ctx.fillRect(px-7,py-24,14,20);ctx.fillStyle='#e2b58a';ctx.fillRect(px-5,py-35,10,12);ctx.fillStyle='#d8bc79';ctx.fillRect(px-8,py-38,16,5);let light=ctx.createRadialGradient(px,py,20,px,py,460);light.addColorStop(0,'#ffe2a322');light.addColorStop(1,'#111a2b99');ctx.fillStyle=light;ctx.fillRect(0,0,800,470);const b=buildings.slice().sort((a,b)=>a.x+a.y-b.x-b.y).find(b=>Math.hypot(state.x-b.x,state.y-b.y)<4);$('location').textContent=b?b.name:(state.x>20?'Santuario sombrío':state.x>12?'Tierras de las ruinas':'Robledal')}
-function near(){return npcs.find(n=>Math.hypot(n.x-state.x,n.y-state.y)<1.8)||chests.find(c=>Math.hypot(c.x-state.x,c.y-state.y)<1.5&&!state.opened.includes(`${c.x},${c.y}`))||buildings.find(b=>Math.hypot(b.x-state.x,b.y-state.y)<2.5)}
-function move(dx,dy){if(mode!=='world')return;state.x=Math.max(0,Math.min(29,state.x+dx));state.y=Math.max(0,Math.min(26,state.y+dy));state.steps++;draw();if(state.steps%12===0&&Math.random()<.48){startFight(foes[Math.min(foes.length-1,Math.floor(Math.random()*foes.length))],true);return}const target=near();if(target)msg(`${target.name||'Cofre'} · Pulsa Interactuar`);else if(state.steps%4===0)save()}
-function interact(){const target=near();if(!target){msg('No hay nada cerca. Explora el mapa para encontrar personajes, cofres y lugares.');return}if(target.type==='duel'){startFight({name:target.name,i:target.i,hp:creatures[target.i].hp,damage:target.i===2?430:300},false);return}if(target.type==='smith'){openSmith();return}if(target.type==='merchant'){openMerchant();return}if(target.loot){const key=`${target.x},${target.y}`;state.opened.push(key);if(target.loot==='gold'){state.gold+=target.amount;msg(`¡Cofre abierto! Has encontrado ${target.amount} de oro.`)}else if(target.loot==='potion'){state.potions+=target.amount;msg(`¡Cofre abierto! Has encontrado ${target.amount} pociones.`)}else{if(!state.owned.includes(target.amount))state.owned.push(target.amount);msg(`¡Carta rara encontrada: ${creatures[target.amount].name}!`)}save();draw();return}if(target.type==='town'){msg('Robledal: descansa junto a la posada o visita a la herrera y al mercader.');return}if(target.type==='dungeon'){msg('Ruinas antiguas: recorre sus alrededores para hallar tesoros y enemigos.');return}}
-function openSmith(){const price=45+state.weapon*35;const armorPrice=45+state.armor*35;msg('Herrera: mejora tu equipo para ganar más resistencia y poder.');$('panelcontent').innerHTML='';show('character');$('panelcontent').insertAdjacentHTML('beforeend',`<div class="modal-actions"><button onclick="upgrade('weapon',${price})">Mejorar arma (${price} oro)</button><button onclick="upgrade('armor',${armorPrice})">Mejorar armadura (${armorPrice} oro)</button></div>`)}
-function openMerchant(){msg('Mercader: pociones para recuperar salud.');buyPotion()}
-function upgrade(type,price){if(state.gold<price){msg('No tienes suficiente oro.');return}if(state[type]>=2){msg('Ese equipo ya está al máximo.');return}state.gold-=price;state[type]++;state.maxHp+=type==='armor'?150:0;state.hp=Math.min(state.maxHp,state.hp+100);save();show('character');msg('Equipo mejorado. ¡Tu personaje está más preparado!')}
-function buyPotion(){if(state.gold<15){msg('Una poción cuesta 15 de oro; aún no tienes suficiente.');return}state.gold-=15;state.potions++;save();msg('Has comprado una poción. Consulta Personaje para usarla.')}
-function usePotion(){if(!state.potions){msg('No tienes pociones.');return}if(state.hp>=state.maxHp){msg('Ya tienes toda la salud.');return}state.potions--;state.hp=Math.min(state.maxHp,state.hp+500);save();show('character');msg('Poción usada: recuperas salud.')}
-function startFight(enemy,random){fight={enemy:{...enemy},enemyHp:enemy.hp,ally:null,hp:0,energy:3,acted:false,turn:1,random};show('battle');render();msg(random?'¡Un enemigo aparece en el camino! Elige una criatura de tu baraja.':`${enemy.name} te desafía. Elige una criatura de tu baraja.`)}
-function render(){const f=fight;$('ally').innerHTML=f.ally===null?'':art(f.ally);$('foe').innerHTML=art(f.enemy.i);$('combatstats').textContent=`Turno ${f.turn} · Energía ${f.energy} · Tus PV ${f.hp} · ${f.enemy.name}: ${Math.max(0,f.enemyHp)} PV`;$('battleinfo').innerHTML=f.ally===null?'<div class="section-title">Elige una carta de criatura para invocar</div>':'<div class="section-title">Elige una habilidad para jugar</div>';$('hand').innerHTML=f.ally===null?state.deck.map(i=>card(i,`summon(${i})`,'Invocar criatura')).join(''):`<div id="skillcards">${creatures[f.ally].skills.map((a,i)=>`<article class="card skillcard"><span class="skilltitle">${a[0]}</span><p>${a[3]}${a[1]?` Daño: ${a[1]}.`:''}</p><button ${f.acted?'disabled':''} onclick="attack(${i})">Jugar habilidad</button></article>`).join('')}</div>`}
-function summon(i){if(!fight||fight.ally!==null||creatures[i].cost>fight.energy)return;fight.ally=i;fight.hp=creatures[i].hp;fight.energy-=creatures[i].cost;render();msg(`${creatures[i].name} entra en combate. ¡Elige una de sus habilidades!`)}
-function attack(i){const f=fight;if(!f||f.acted)return;const a=creatures[f.ally].skills[i];if(f.energy<1){msg('No tienes energía suficiente. Termina el turno para recuperarla.');return}f.acted=true;f.energy--;const actor=$('ally');actor.className=`beast ${a[2]}`;document.querySelectorAll('#actions button').forEach(b=>b.disabled=true);setTimeout(()=>{if(fight!==f)return;actor.className='beast';if(a[2]==='heal'){f.hp=Math.min(creatures[f.ally].hp,f.hp+500);msg(`${a[0]} recupera 500 PV.`)}else{const damage=a[1]+state.weapon*100;f.enemyHp-=damage;msg(`${a[0]} inflige ${damage} de daño.`)}if(f.enemyHp<=0){winFight(f);return}render()},650)}
-function winFight(f){state.wins++;state.gold+=f.random?18:30;state.xp+=f.random?35:60;let reward=f.enemy.i===0?1:f.enemy.i===2?3:2;if(!state.owned.includes(reward)){state.owned.push(reward);msg(`¡Victoria! ${creatures[reward].name} se une a tu colección.`)}else msg(`¡Victoria! Ganas oro y experiencia.`);while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++;state.maxHp+=150;state.hp=state.maxHp;msg(`¡Has subido al nivel ${state.level}! Tu salud máxima aumenta.`)}state.gold+=f.random?18:30;state.hp=Math.min(state.maxHp,state.hp+150);fight=null;save();show('world')}
-function endTurn(){const f=fight;if(!f||f.ally===null)return;const armor=Math.min(120,state.armor*60);f.hp-=Math.max(60,f.enemy.damage-armor);if(f.hp<=0){fight=null;state.hp=Math.max(1,state.hp-180);save();show('world');msg('Tu criatura ha sido derrotada. Recuperas el aliento y puedes volver a intentarlo.');return}f.turn++;f.energy=3;f.acted=false;render();msg(`${f.enemy.name} contraataca. Tu turno: tienes 3 de energía.`)}
-// Thumb joystick supports touch, mouse, and pointer input.
-const joy=$('joystick'),stick=$('stick');let pointer=null;function aim(e){const r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,d=Math.hypot(dx,dy),max=r.width*.31;moveVector={x:d>8?dx/Math.max(d,max):0,y:d>8?dy/Math.max(d,max):0};stick.style.transform=`translate(${moveVector.x*max}px,${moveVector.y*max}px)`}joy.addEventListener('pointerdown',e=>{pointer=e.pointerId;joy.setPointerCapture(pointer);aim(e)});joy.addEventListener('pointermove',e=>{if(pointer===e.pointerId)aim(e)});function release(){pointer=null;moveVector={x:0,y:0};stick.style.transform=''}joy.addEventListener('pointerup',release);joy.addEventListener('pointercancel',release);function loop(t){if(mode==='world'&&pointer!==null&&Math.hypot(moveVector.x,moveVector.y)>.15&&t-lastMove>180){lastMove=t;const dx=Math.round((moveVector.x+moveVector.y)*.7),dy=Math.round((moveVector.y-moveVector.x)*.7);if(dx||dy)move(dx,dy)}requestAnimationFrame(loop)}
-window.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];if(d){e.preventDefault();move(...d)}if(e.key===' '){e.preventDefault();interact()}});
-$('interact').onclick=interact;$('full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{msg('En iPhone: Safari → Compartir → Añadir a pantalla de inicio para jugar a pantalla completa.')}};
-save();show('world');requestAnimationFrame(loop);
-</script></body></html>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+let W,H;
+function resize(){
+ W=canvas.width=Math.ceil(innerWidth/2);
+ H=canvas.height=Math.ceil(innerHeight/2);
+ ctx.imageSmoothingEnabled=false;
+}
+resize();
+addEventListener("resize",resize);
+
+let seed=1345;
+function rand(){
+ seed=(seed*16807)%2147483647;
+ return seed/2147483647;
+}
+function rect(x,y,w,h,c){
+ ctx.fillStyle=c;
+ ctx.fillRect(Math.floor(x),Math.floor(y),w,h);
+}
+
+const world=1600;
+const terrain=document.createElement("canvas");
+terrain.width=terrain.height=world;
+const g=terrain.getContext("2d");
+
+g.fillStyle="#526c32";
+g.fillRect(0,0,world,world);
+
+for(let i=0;i<180000;i++){
+ g.fillStyle=["#40592c","#607b38","#6b8440","#4a632f","#81944b"][Math.floor(rand()*5)];
+ g.fillRect(rand()*world,rand()*world,2+rand()*4,1+rand()*3);
+}
+
+function pathX(y){
+ return 760+Math.sin(y/180)*90;
+}
+for(let y=0;y<world;y+=2){
+ let x=pathX(y);
+ g.fillStyle="#718044";
+ g.fillRect(x-48,y,96,2);
+ g.fillStyle="#a08b59";
+ g.fillRect(x-33,y,66,2);
+}
+for(let i=0;i<14000;i++){
+ let y=rand()*world;
+ let x=pathX(y)+(rand()-.5)*62;
+ g.fillStyle=["#b6a170","#89764d","#c0aa79","#9a8558"][Math.floor(rand()*4)];
+ g.fillRect(x,y,2+rand()*4,2);
+}
+
+function riverY(x){
+ return 1000+Math.sin(x/170)*30;
+}
+for(let x=0;x<world;x++){
+ let y=riverY(x);
+ g.fillStyle="#384e34";
+ g.fillRect(x,y-48,1,96);
+ g.fillStyle="#638b88";
+ g.fillRect(x,y-40,1,80);
+ g.fillStyle="#315b70";
+ g.fillRect(x,y-32,1,64);
+}
+
+const trees=[];
+const flowers=[];
+const rocks=[];
+
+for(let i=0;i<240;i++){
+ let x=rand()*world;
+ let y=rand()*world;
+ if(Math.abs(x-pathX(y))<65)continue;
+ if(Math.abs(y-riverY(x))<65)continue;
+ trees.push({x,y,size:65+rand()*40,seed:Math.floor(rand()*999999)});
+}
+for(let i=0;i<1600;i++){
+ let x=rand()*world;
+ let y=rand()*world;
+ if(Math.abs(x-pathX(y))<40||Math.abs(y-riverY(x))<48)continue;
+ flowers.push({x,y,c:["#dfc05d","#c68cae","#e8ddbd","#b65b48"][Math.floor(rand()*4)]});
+}
+for(let i=0;i<90;i++){
+ let x=rand()*world;
+ let y=rand()*world;
+ if(Math.abs(x-pathX(y))<50||Math.abs(y-riverY(x))<50)continue;
+ rocks.push({x,y});
+}
+
+function makeTree(t){
+ const c=document.createElement("canvas");
+ c.width=100;c.height=120;
+ const p=c.getContext("2d");
+ let s=t.seed||1;
+ function r(){s=s*16807%2147483647;return s/2147483647}
+ function px(x,y,w,h,color){
+ p.fillStyle=color;
+ p.fillRect(Math.floor(x),Math.floor(y),w,h);
+ }
+ px(43,65,15,51,"#493c26");
+ px(47,64,7,50,"#8d6840");
+ px(43,90,4,22,"#302e20");
+ px(52,82,3,28,"#b08a51");
+ px(36,111,15,4,"#59482b");
+ px(55,112,12,4,"#59482b");
+
+ const clusters=[
+ [25,51,23],[70,48,22],[49,23,26],
+ [24,29,18],[76,27,17],[48,58,27]
+ ];
+ const colors=["#243d26","#36552b","#4b6c31","#66843b","#829a43","#a4ad54"];
+ for(let k=0;k<6;k++){
+  for(const [cx,cy,rad] of clusters){
+   for(let i=0;i<160;i++){
+    let a=r()*6.283;
+    let d=Math.sqrt(r())*rad;
+    let x=cx+Math.cos(a)*d-k*1.1;
+    let y=cy+Math.sin(a)*d*.72-k*1.4;
+    px(x,y,3+r()*5,2+r()*4,colors[k]);
+   }
+  }
+ }
+ return c;
+}
+trees.forEach(t=>t.sprite=makeTree(t));
+
+const hero={x:760,y:760,dir:1};
+let vx=0,vy=0,time=0;
+let camX=0,camY=0;
+
+function shadow(x,y,w,h){
+ ctx.fillStyle="#17271955";
+ ctx.beginPath();
+ ctx.ellipse(x,y,w,h,0,0,Math.PI*2);
+ ctx.fill();
+}
+
+function drawHero(x,y){
+ shadow(x,y,8,3);
+ let walk=Math.hypot(vx,vy)>.1;
+ let step=walk?Math.floor(time*9)%2:0;
+ ctx.save();
+ ctx.translate(Math.floor(x),Math.floor(y));
+ ctx.scale(hero.dir,1);
+ rect(-6,-25,12,9,"#503421");
+ rect(-4,-27,8,4,"#8b6038");
+ rect(-6,-24,3,7,"#754729");
+ rect(-3,-21,9,8,"#dba775");
+ rect(-2,-20,7,4,"#efc18b");
+ rect(3,-19,2,2,"#342820");
+ rect(-5,-14,11,9,"#374a63");
+ rect(-7,-15,12,3,"#bd4036");
+ rect(-9,-12,5,10,"#842b30");
+ rect(-8,-12,3,7,"#cf4b3b");
+ rect(5,-12,3,7,"#dba775");
+ rect(-4,-7,9,3,"#5a3d2c");
+ rect(-4,-4,4,step?4:6,"#3d3027");
+ rect(2,-4,4,step?6:4,"#3d3027");
+ rect(-5,step?0:2,5,2,"#73543a");
+ rect(2,step?2:0,5,2,"#73543a");
+ ctx.restore();
+}
+
+function bridge(){
+ let x=pathX(1000);
+ let y=riverY(x);
+ for(let i=-43;i<43;i+=5){
+  rect(x-34,y+i,68,4,i%2?"#a77c49":"#bc925c");
+  rect(x-34,y+i+4,68,1,"#63482e");
+ }
+ for(let side of [-1,1]){
+  let xx=x+side*34;
+  rect(xx-2,y-46,4,92,"#63452c");
+  for(let i=-44;i<=44;i+=22){
+   rect(xx-3,y+i-7,6,12,"#94683e");
+   rect(xx-3,y+i-7,6,2,"#d0a36a");
+  }
+ }
+}
+
+const joy=document.getElementById("joy");
+const stick=document.getElementById("stick");
+function move(e){
+ let r=joy.getBoundingClientRect();
+ let x=e.clientX-r.left-r.width/2;
+ let y=e.clientY-r.top-r.height/2;
+ let d=Math.max(35,Math.hypot(x,y));
+ vx=x/d;vy=y/d;
+ stick.style.transform=`translate(${vx*35}px,${vy*35}px)`;
+}
+joy.onpointerdown=e=>{
+ joy.setPointerCapture(e.pointerId);
+ move(e);
+};
+joy.onpointermove=e=>{
+ if(joy.hasPointerCapture(e.pointerId))move(e);
+};
+function stop(){
+ vx=vy=0;
+ stick.style.transform="none";
+}
+joy.onpointerup=stop;
+joy.onpointercancel=stop;
+joy.onlostpointercapture=stop;
+
+let last=performance.now();
+function loop(now){
+ let dt=Math.min((now-last)/1000,.05);
+ last=now;
+ time+=dt;
+
+ let nx=hero.x+vx*95*dt;
+ let ny=hero.y+vy*95*dt;
+ let blocked=trees.some(t=>Math.hypot(nx-t.x,ny-t.y)<12);
+ let wet=Math.abs(ny-riverY(nx))<39;
+ let onBridge=Math.abs(nx-pathX(1000))<30;
+
+ if(!blocked&&(!wet||onBridge)){
+ hero.x=Math.max(20,Math.min(world-20,nx));
+ hero.y=Math.max(20,Math.min(world-20,ny));
+ }
+ if(Math.abs(vx)>.1)hero.dir=vx>0?1:-1;
+
+ camX=hero.x-W/2;
+ camY=hero.y-H/2;
+
+ ctx.clearRect(0,0,W,H);
+ ctx.save();
+ ctx.translate(-Math.floor(camX),-Math.floor(camY));
+ ctx.drawImage(terrain,0,0);
+
+ for(let i=0;i<130;i++){
+ let x=(i*41+time*12)%world;
+ let y=riverY(x)+Math.sin(i*3)*25;
+ rect(x,y,5+i%8,1,"#8bb5b877");
+ }
+ bridge();
+
+ for(const f of flowers){
+ if(Math.abs(f.x-hero.x)>W/2+20||Math.abs(f.y-hero.y)>H/2+20)continue;
+ rect(f.x,f.y-3,1,4,"#304d26");
+ rect(f.x-1,f.y-5,3,3,f.c);
+ rect(f.x,f.y-4,1,1,"#ffe4a0");
+ }
+
+ let objects=[];
+ for(const t of trees){
+ if(Math.abs(t.x-hero.x)<W/2+100&&Math.abs(t.y-hero.y)<H/2+150)
+ objects.push({y:t.y,type:"tree",obj:t});
+ }
+ for(const r of rocks)
+ objects.push({y:r.y,type:"rock",obj:r});
+ objects.push({y:hero.y,type:"hero"});
+ objects.sort((a,b)=>a.y-b.y);
+
+ for(const item of objects){
+ let o=item.obj;
+ if(item.type==="hero"){
+ drawHero(hero.x,hero.y);
+ }else if(item.type==="tree"){
+ shadow(o.x,o.y,22,7);
+ ctx.drawImage(o.sprite,o.x-o.size/2,o.y-o.size*1.2,o.size,o.size*1.2);
+ }else{
+ shadow(o.x,o.y,9,3);
+ rect(o.x-8,o.y-7,16,7,"#555c50");
+ rect(o.x-6,o.y-10,12,4,"#8a8c73");
+ rect(o.x-5,o.y-9,6,2,"#a4a68a");
+ rect(o.x-7,o.y-3,7,2,"#657a38");
+ }
+ }
+ ctx.restore();
+
+ const light=ctx.createRadialGradient(W*.3,H*.15,5,W*.3,H*.15,W*.85);
+ light.addColorStop(0,"#ffe5a52b");
+ light.addColorStop(1,"#172b3800");
+ ctx.fillStyle=light;
+ ctx.fillRect(0,0,W,H);
+
+ const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,Math.max(W,H)*.65);
+ vignette.addColorStop(0,"#00000000");
+ vignette.addColorStop(1,"#101d255e");
+ ctx.fillStyle=vignette;
+ ctx.fillRect(0,0,W,H);
+
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
